@@ -16,7 +16,10 @@ import {
   Clock,
   TrendingUp,
   Play,
+  Headset,
+  Lock,
 } from "lucide-react"
+import { GameCarousel } from "@/components/home/game-carousel"
 
 export const dynamic = "force-static"
 
@@ -28,14 +31,18 @@ function formatCurrency(cents: number) {
 }
 
 const games = [
-  { id: "1", name: "Valorant", slug: "valorant" },
-  { id: "2", name: "League of Legends", slug: "league-of-legends" },
-  { id: "3", name: "Fortnite", slug: "fortnite" },
-  { id: "4", name: "Apex Legends", slug: "apex-legends" },
-  { id: "5", name: "Rocket League", slug: "rocket-league" },
-  { id: "6", name: "Overwatch 2", slug: "overwatch-2" },
-  { id: "7", name: "CS2", slug: "cs2" },
-  { id: "8", name: "EA FC", slug: "ea-fc" },
+  { id: "1", name: "Valorant", slug: "valorant", tagline: "Rank boost & coaching" },
+  { id: "2", name: "League of Legends", slug: "league-of-legends", tagline: "Division climbing" },
+  { id: "3", name: "Fortnite", slug: "fortnite", tagline: "Wins & battle pass" },
+  { id: "4", name: "Apex Legends", slug: "apex-legends", tagline: "Predator grind" },
+  { id: "5", name: "Rocket League", slug: "rocket-league", tagline: "Rank up fast" },
+  { id: "6", name: "Overwatch 2", slug: "overwatch-2", tagline: "Competitive boost" },
+  { id: "7", name: "CS2", slug: "cs2", tagline: "Premier rating" },
+  { id: "8", name: "EA FC", slug: "ea-fc", tagline: "Coins & objectives" },
+  { id: "9", name: "Call of Duty", slug: "call-of-duty", tagline: "Camo & rank grind" },
+  { id: "10", name: "World of Warcraft", slug: "world-of-warcraft", tagline: "Raids & mythic+" },
+  { id: "11", name: "Destiny 2", slug: "destiny-2", tagline: "Raids & trials" },
+  { id: "12", name: "Elden Ring", slug: "elden-ring", tagline: "Boss carries" },
 ]
 
 const services = [
@@ -123,25 +130,48 @@ export default function LandingPage() {
       </header>
 
       {/* Hero Section */}
-      <section className="relative pt-24 pb-16 overflow-hidden">
+      <section className="relative pt-28 pb-16 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          <div className="absolute inset-0 hero-grid" />
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-primary/10 rounded-full blur-[150px]" />
           <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] bg-accent/10 rounded-full blur-[120px]" />
         </div>
 
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-3xl mx-auto text-center mb-12">
-            <Badge variant="secondary" className="mb-4 text-xs px-3 py-1 border border-border/50">
-              <TrendingUp className="h-3 w-3 mr-1.5" />
-              Trusted by 10,000+ gamers
-            </Badge>
-            <h1 className="text-4xl md:text-6xl font-bold mb-4 tracking-tight">
-              Gaming Services
-              <span className="text-gradient block mt-1">Marketplace</span>
+            <div className="flex items-center justify-center gap-3 mb-5">
+              <Badge variant="secondary" className="text-xs px-3 py-1 border border-border/50">
+                <TrendingUp className="h-3 w-3 mr-1.5" />
+                Trusted by 10,000+ gamers
+              </Badge>
+              <div className="flex items-center gap-1.5">
+                <div className="flex">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="h-3.5 w-3.5 fill-warning text-warning" />
+                  ))}
+                </div>
+                <span className="text-xs text-muted-foreground font-medium">4.9/5 from 2,400+ reviews</span>
+              </div>
+            </div>
+            <h1 className="text-4xl md:text-6xl font-bold mb-4 tracking-tight text-balance">
+              Level Up With
+              <span className="text-gradient block mt-1">Verified PRO Players</span>
             </h1>
             <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto">
-              Connect with verified PROs for boosting, coaching, and account services across all major games.
+              Boosting, coaching, and account services across all major games. Secure payments, 24/7 support, results guaranteed.
             </p>
+
+            <div className="flex flex-col sm:flex-row gap-3 justify-center mb-8">
+              <Button size="lg" className="gradient-primary border-0 glow-sm h-12 px-8 text-base" asChild>
+                <Link href="/games">
+                  Browse Games
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+              <Button size="lg" variant="outline" className="h-12 px-8 text-base bg-card/50" asChild>
+                <Link href="/services">View Services</Link>
+              </Button>
+            </div>
 
             <div className="max-w-xl mx-auto relative">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -152,7 +182,7 @@ export default function LandingPage() {
             </div>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-2 mb-12">
+          <div className="flex flex-wrap justify-center gap-2 mb-4">
             <Button variant="secondary" size="sm" className="gap-2" asChild>
               <Link href="/services?category=boosting">
                 <Trophy className="h-4 w-4" />
@@ -175,11 +205,14 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Games Section */}
-      <section className="py-12 border-y border-border/30 bg-card/30">
+      {/* Games Carousel */}
+      <section className="py-14 border-y border-border/30 bg-card/30">
         <div className="container mx-auto px-4">
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-xl font-semibold">Browse by Game</h2>
+          <div className="flex items-end justify-between mb-8">
+            <div>
+              <h2 className="text-2xl font-bold mb-1">Browse by Game</h2>
+              <p className="text-muted-foreground text-sm">Pick your game and find the right PRO</p>
+            </div>
             <Button variant="ghost" size="sm" className="gap-1 text-muted-foreground" asChild>
               <Link href="/games">
                 View all
@@ -188,20 +221,7 @@ export default function LandingPage() {
             </Button>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
-            {games.map((game) => (
-              <Link
-                key={game.id}
-                href={`/games/${game.slug}`}
-                className="group flex flex-col items-center gap-2 p-3 rounded-xl bg-card/50 border border-border/30 hover:border-primary/50 hover:bg-card transition-all duration-200"
-              >
-                <div className="relative w-12 h-12 rounded-lg overflow-hidden bg-secondary flex items-center justify-center">
-                  <Gamepad2 className="h-6 w-6 text-muted-foreground" />
-                </div>
-                <span className="text-xs font-medium text-center line-clamp-1">{game.name}</span>
-              </Link>
-            ))}
-          </div>
+          <GameCarousel games={games} />
         </div>
       </section>
 
@@ -340,10 +360,10 @@ export default function LandingPage() {
 
             <div className="grid sm:grid-cols-2 gap-4">
               {[
-                { icon: Shield, title: "Secure Payments", desc: "Your payment is protected until the order is complete" },
-                { icon: CheckCircle2, title: "Verified PROs", desc: "All service providers are vetted and verified" },
-                { icon: Clock, title: "Fast Delivery", desc: "Most orders completed within 24-48 hours" },
-                { icon: Users, title: "24/7 Support", desc: "Get help anytime with our dedicated support team" },
+                { icon: Lock, title: "Secure Payments", desc: "Your payment is protected in escrow until the order is complete" },
+                { icon: CheckCircle2, title: "Verified PROs", desc: "Every provider is vetted, verified, and continuously rated" },
+                { icon: Zap, title: "Fast Delivery", desc: "Most orders start within minutes and complete in 24-48 hours" },
+                { icon: Headset, title: "24/7 Live Support", desc: "Real humans available around the clock, every day" },
               ].map((item) => (
                 <div key={item.title} className="flex gap-4 p-4 rounded-xl bg-card/50 border border-border/30">
                   <div className="p-2 rounded-lg bg-primary/10 h-fit">
