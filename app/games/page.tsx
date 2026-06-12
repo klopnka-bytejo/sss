@@ -5,6 +5,7 @@ import Image from "next/image"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { ArrowRight, Gamepad2 } from "lucide-react"
+import { getGameArt } from "@/lib/game-art"
 
 export default async function GamesPage() {
   const supabase = await createClient()
@@ -56,18 +57,12 @@ export default async function GamesPage() {
               <Link key={game.id} href={`/games/${game.slug}`}>
                 <Card className="group h-full overflow-hidden border-border/50 bg-card/50 backdrop-blur-sm hover:border-primary/50 hover:bg-card/80 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10">
                   <div className="relative aspect-video overflow-hidden">
-                    {game.logo_url ? (
-                      <Image
-                        src={game.logo_url}
-                        alt={game.name}
-                        fill
-                        className="object-cover transition-transform duration-500 group-hover:scale-110"
-                      />
-                    ) : (
-                      <div className="absolute inset-0 bg-gradient-to-br from-primary/30 to-primary/10 flex items-center justify-center">
-                        <Gamepad2 className="h-16 w-16 text-primary/50" />
-                      </div>
-                    )}
+                    <Image
+                      src={getGameArt(game.slug, game.logo_url)}
+                      alt={game.name}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-110"
+                    />
                     <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
                     <div className="absolute bottom-4 left-4 right-4">
                       <h3 className="text-xl font-bold text-foreground mb-1">

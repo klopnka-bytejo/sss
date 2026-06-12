@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { createClient } from "@/lib/supabase/server"
+import { getGameArt } from "@/lib/game-art"
 import { 
   Gamepad2, 
   Search,
@@ -110,17 +111,13 @@ export default async function ExplorePage() {
                       href={`/games/${game.slug}`}
                       className="flex items-center gap-3 p-2 rounded-lg hover:bg-secondary/50 text-sm text-muted-foreground hover:text-foreground transition-colors"
                     >
-                      {game.logo_url ? (
-                        <Image
-                          src={game.logo_url}
-                          alt={game.name}
-                          width={20}
-                          height={20}
-                          className="rounded"
-                        />
-                      ) : (
-                        <Gamepad2 className="h-4 w-4" />
-                      )}
+                      <Image
+                        src={getGameArt(game.slug, game.logo_url)}
+                        alt={game.name}
+                        width={20}
+                        height={20}
+                        className="rounded object-cover h-5 w-5"
+                      />
                       {game.name}
                     </Link>
                   ))}
